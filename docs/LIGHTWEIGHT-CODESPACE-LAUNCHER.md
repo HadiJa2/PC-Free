@@ -1,3 +1,5 @@
+> **Historical launcher/configuration notice:** This guide records the `reduce-disk-usage` branch and the earlier `PC-Free-Test-Connect` launcher/Codespace selection. The current workflow uses the `main` branch and the local PC-Free2 pair `PC-Free-Connect.cmd` / `PC-Free-Connect.ps1`. Use [CURRENT-WINDOWS-TEST-SETUP.md](CURRENT-WINDOWS-TEST-SETUP.md) as the current source of truth; retain this file for migration history and the scratch-disk design notes.
+
 # PC-Free lightweight Codespace: setup, operation, and migration
 
 This guide documents the completed migration of the Windows test VM on branch
