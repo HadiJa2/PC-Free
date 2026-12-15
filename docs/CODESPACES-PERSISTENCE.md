@@ -1,3 +1,5 @@
+> **Historical configuration notice:** This document describes the earlier `windows-data/` + `windows` container setup with ports 8006/3389 and Docker data under `/tmp/docker-data`. It is not the operating procedure for the current `windows-test-data/` + `pc-free-windows-test` setup. For the current ports, launcher, storage layout, and safe recovery steps, use [CURRENT-WINDOWS-TEST-SETUP.md](CURRENT-WINDOWS-TEST-SETUP.md).
+
 # GitHub Codespaces: Windows persistence and recovery
 
 This guide documents the setup that was tested successfully in the PC-Free Codespace on 1 December 2026.
