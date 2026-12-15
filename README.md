@@ -67,6 +67,8 @@ Compare PC-Free with other Windows cloud solutions:
 
 ## Quick Start: Run Windows 10 in 5 Minutes
 
+> **Current tested Codespaces test-VM setup:** use the [current Windows test VM and launcher runbook](docs/CURRENT-WINDOWS-TEST-SETUP.md). It documents the active `windows-test-data/` disk, local `windows-test.yml`/`.env`, the lightweight scratch-disk layout, and the current PC-Free2 one-click launcher. The older persistence and lightweight launcher guides are historical for this setup.
+
 ### Method 1: One-Click GitHub Codespaces (Recommended)
 
 The fastest way to get Windows 10 running in your browser:
