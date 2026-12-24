@@ -23,8 +23,17 @@ function Test-Port([int]$Port) {
 }
 function Start-Tunnel([int]$RemotePort, [int]$LocalPort, [string]$Name) {
     if (Test-Port $LocalPort) {
-        Write-Host "Local port $LocalPort is already responding; leaving its owner untouched." -ForegroundColor Yellow
-        return
+        $listener = Get-NetTCPConnection -LocalPort $LocalPort -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($listener) {
+            $owner = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)" -ErrorAction SilentlyContinue
+            $expected = "codespace ports forward $($RemotePort):$LocalPort"
+            if ($owner -and $owner.Name -eq "gh.exe" -and $owner.CommandLine -and
+                $owner.CommandLine.Contains($Codespace) -and $owner.CommandLine.Contains($expected)) {
+                Write-Host "$Name tunnel for the selected Codespace is already running." -ForegroundColor DarkGray
+                return
+            }
+        }
+        Fail "Local port $LocalPort is already occupied by an unrelated process. Close it and retry."
     }
     $gh = (Get-Command gh -ErrorAction Stop).Source
     $out = Join-Path $LogDir "$Name-tunnel.log"
